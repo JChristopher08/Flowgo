@@ -1,0 +1,204 @@
+{
+  "format": "flowgo",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Test",
+    "createdAt": "2026-12-03T22:07:52.879Z",
+    "updatedAt": "2026-12-03T22:21:06.690Z"
+  },
+  "layout": {
+    "theme": "everblack",
+    "nodeGapY": 52,
+    "branchGapX": 56,
+    "branchStubX": 52,
+    "laneGapX": 148,
+    "corridorGapX": 40,
+    "corridorTrackSpacing": 22,
+    "laneHeaderHeight": 46,
+    "lanePaddingX": 44,
+    "lanePaddingY": 36,
+    "canvasPadding": 72
+  },
+  "main": {
+    "id": "main",
+    "title": "Main Flow",
+    "rootId": "n_start",
+    "nodes": {
+      "n_start": {
+        "id": "n_start",
+        "type": "start",
+        "label": "Start"
+      },
+      "n_mx848xej_h_iawq": {
+        "id": "n_mx848xej_h_iawq",
+        "type": "process",
+        "label": "Import Libraries"
+      },
+      "n_mx849aiq_j_lqgw": {
+        "id": "n_mx849aiq_j_lqgw",
+        "type": "io",
+        "label": "Take user input"
+      },
+      "n_mx849isv_l_t7z2": {
+        "id": "n_mx849isv_l_t7z2",
+        "type": "decision",
+        "label": "Does user want to add game",
+        "branchOrder": [
+          "yes",
+          "no"
+        ]
+      },
+      "n_mx84a7lb_r_qh90": {
+        "id": "n_mx84a7lb_r_qh90",
+        "type": "subroutine",
+        "label": "ADDGAME",
+        "subroutineId": "sub_mx84a7lb_s_eso1"
+      },
+      "n_mx84ah4n_u_visr": {
+        "id": "n_mx84ah4n_u_visr",
+        "type": "decision",
+        "label": "Does user want to remove game",
+        "branchOrder": [
+          "yes",
+          "no"
+        ]
+      },
+      "n_mx84at8y_z_ck9p": {
+        "id": "n_mx84at8y_z_ck9p",
+        "type": "process",
+        "label": "REMOVEGAME"
+      },
+      "n_mx84cohu_17_61k9": {
+        "id": "n_mx84cohu_17_61k9",
+        "type": "end",
+        "label": "End"
+      }
+    },
+    "edges": [
+      {
+        "id": "e_mx848xej_i_abgo",
+        "from": "n_start",
+        "to": "n_mx848xej_h_iawq",
+        "port": "out",
+        "kind": "flow"
+      },
+      {
+        "id": "e_mx849aiq_k_szqm",
+        "from": "n_mx848xej_h_iawq",
+        "to": "n_mx849aiq_j_lqgw",
+        "port": "out",
+        "kind": "flow"
+      },
+      {
+        "id": "e_mx849isv_m_hqai",
+        "from": "n_mx849aiq_j_lqgw",
+        "to": "n_mx849isv_l_t7z2",
+        "port": "out",
+        "kind": "flow"
+      },
+      {
+        "id": "e_mx849isv_p_v9bm",
+        "from": "n_mx849isv_l_t7z2",
+        "to": "n_mx84a7lb_r_qh90",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mx849isv_q_c9ix",
+        "from": "n_mx849isv_l_t7z2",
+        "to": "n_mx84ah4n_u_visr",
+        "port": "no",
+        "kind": "flow",
+        "label": "No"
+      },
+      {
+        "id": "e_mx84ah4n_x_g2h7",
+        "from": "n_mx84ah4n_u_visr",
+        "to": "n_mx84at8y_z_ck9p",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mx84ah4n_y_k93w",
+        "from": "n_mx84ah4n_u_visr",
+        "to": "n_mx849aiq_j_lqgw",
+        "port": "no",
+        "kind": "loop",
+        "label": "No"
+      },
+      {
+        "id": "e_mx84chu5_16_fixl",
+        "from": "n_mx84a7lb_r_qh90",
+        "to": "n_mx849aiq_j_lqgw",
+        "port": "out",
+        "kind": "loop",
+        "label": "Loop"
+      },
+      {
+        "id": "e_mx84cohu_18_uurf",
+        "from": "n_mx84at8y_z_ck9p",
+        "to": "n_mx84cohu_17_61k9",
+        "port": "out",
+        "kind": "flow"
+      }
+    ]
+  },
+  "subroutines": [
+    {
+      "id": "sub_mx84a7lb_s_eso1",
+      "name": "ADDGAME",
+      "callerNodeIds": [
+        "n_mx84a7lb_r_qh90"
+      ],
+      "rootId": "n_mx84a7lb_t_anp4",
+      "nodes": {
+        "n_mx84a7lb_t_anp4": {
+          "id": "n_mx84a7lb_t_anp4",
+          "type": "start",
+          "label": "Subroutine Start: ADDGAME",
+          "isSubroutineStart": true
+        },
+        "n_mx84babo_10_qf6j": {
+          "id": "n_mx84babo_10_qf6j",
+          "type": "io",
+          "label": "Take game information"
+        },
+        "n_mx84blww_12_nabs": {
+          "id": "n_mx84blww_12_nabs",
+          "type": "process",
+          "label": "Store information with other games"
+        },
+        "n_mx84bv4g_14_lcov": {
+          "id": "n_mx84bv4g_14_lcov",
+          "type": "end",
+          "label": "Return"
+        }
+      },
+      "edges": [
+        {
+          "id": "e_mx84babo_11_uha0",
+          "from": "n_mx84a7lb_t_anp4",
+          "to": "n_mx84babo_10_qf6j",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mx84blww_13_w4tq",
+          "from": "n_mx84babo_10_qf6j",
+          "to": "n_mx84blww_12_nabs",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mx84bv4h_15_mg20",
+          "from": "n_mx84blww_12_nabs",
+          "to": "n_mx84bv4g_14_lcov",
+          "port": "out",
+          "kind": "flow"
+        }
+      ]
+    }
+  ]
+}

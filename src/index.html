@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; script-src 'self';" />
+  <title>Flowgo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Minimal Top Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="brand-mark" title="Flowgo — Deterministic Flowchart Engine">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="6" height="4.5" rx="2.25" stroke="#A5B5B6" stroke-width="1.35" />
+            <path d="M4.5 6 V9 H13.5 V11.5" stroke="#667C7D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="10.5" y="11.5" width="6" height="5" rx="1.2" fill="#294442" stroke="#806844" stroke-width="1.35" />
+          </svg>
+        </div>
+        <input
+          id="project-title"
+          class="project-title-input"
+          type="text"
+          value="Untitled Flow"
+          aria-label="Project Title"
+          spellcheck="false"
+        />
+        <span id="file-badge" class="file-badge" title="Unsaved local flow">.flow</span>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Workspace actions">
+        <button id="btn-new" class="tb-btn" type="button" title="New Project (Ctrl+N)">
+          New
+        </button>
+        <button id="btn-open" class="tb-btn" type="button" title="Open .flow Project (Ctrl+O)">
+          Open <span class="tb-ext">.flow</span>
+        </button>
+        <button id="btn-save" class="tb-btn" type="button" title="Save .flow Project (Ctrl+S)">
+          Save <span class="tb-ext">.flow</span>
+        </button>
+
+        <span class="tb-divider" aria-hidden="true"></span>
+
+        <div class="export-menu-anchor">
+          <button id="btn-export-png" class="tb-btn tb-btn-accent" type="button" title="Export High-Res PNG (Ctrl+E)">
+            Export PNG
+          </button>
+          <div id="export-popover" class="popover export-popover hidden" role="dialog" aria-label="PNG Export Options">
+            <div class="popover-header">
+              <span class="popover-title">Export PNG</span>
+              <span class="mono-meta">VECTOR → RETINA</span>
+            </div>
+            <div class="export-row">
+              <span class="export-label">Resolution</span>
+              <div class="segmented-control" role="group" aria-label="Export scale">
+                <button type="button" class="seg-btn is-active" data-export-scale="2">2x</button>
+                <button type="button" class="seg-btn" data-export-scale="3">3x</button>
+              </div>
+            </div>
+            <label class="export-checkbox">
+              <input id="export-transparent" type="checkbox" />
+              <span>Transparent background</span>
+            </label>
+            <label class="export-checkbox">
+              <input id="export-separate-zip" type="checkbox" />
+              <span>Separate PNGs per subroutine (.zip)</span>
+            </label>
+            <div class="export-dims mono-meta" id="export-dims-preview">Everblack #090C0B · 2x</div>
+            <button id="btn-confirm-export" class="primary-btn" type="button">
+              Save PNG
+            </button>
+          </div>
+        </div>
+
+        <span class="tb-divider" aria-hidden="true"></span>
+
+        <button id="btn-undo" class="tb-btn tb-btn-icon" type="button" title="Undo (Ctrl+Z)" disabled>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 6.5H10.5C12.15 6.5 13.5 7.85 13.5 9.5C13.5 11.15 12.15 12.5 10.5 12.5H7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M6.5 4L4 6.5L6.5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="btn-redo" class="tb-btn tb-btn-icon" type="button" title="Redo (Ctrl+Y)" disabled>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M11.5 6.5H5.5C3.85 6.5 2.5 7.85 2.5 9.5C2.5 11.15 3.85 12.5 5.5 12.5H8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M9.5 4L12 6.5L9.5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <span class="tb-divider" aria-hidden="true"></span>
+
+        <button id="btn-zoom-fit" class="tb-btn" type="button" title="Zoom to Fit (Ctrl+0)">
+          Fit <span id="zoom-readout" class="kbd-inline">100%</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Full-Bleed Everblack Canvas Viewport -->
+    <main id="canvas-viewport" class="canvas-viewport" tabindex="0" aria-label="Flowchart Canvas">
+      <div id="dot-grid-layer" class="dot-grid-layer" aria-hidden="true"></div>
+      <svg id="flow-svg" class="flow-svg" xmlns="http://www.w3.org/2000/svg">
+        <g id="svg-defs-host"></g>
+        <g id="viewport-transform"></g>
+      </svg>
+
+      <!-- Inline Node Label Editor (Auto-focused on creation & F2/Double-click) -->
+      <div id="inline-editor-wrap" class="inline-editor-wrap hidden">
+        <textarea
+          id="inline-editor-input"
+          class="inline-editor-input"
+          rows="1"
+          spellcheck="false"
+          aria-label="Node label"
+        ></textarea>
+        <div class="inline-editor-hint mono-meta">
+          <kbd>Enter</kbd> confirm · <kbd>Shift+Enter</kbd> newline · <kbd>Esc</kbd> cancel
+        </div>
+      </div>
+
+      <!-- Compact Keyboard-Navigable Quick-Add / Loop-Picker Popup -->
+      <div id="quick-add-popup" class="popover quick-add-popup hidden" role="menu" aria-label="Add next block">
+        <div id="quick-add-branch-bar" class="branch-bar hidden">
+          <button type="button" class="branch-tab is-active" data-branch-port="yes">Yes branch</button>
+          <button type="button" class="branch-tab" data-branch-port="no">No branch</button>
+        </div>
+        <div id="quick-add-header" class="popover-header">
+          <span id="quick-add-title" class="popover-title">Add Block</span>
+          <span class="mono-meta">↑↓ · 1-6 · ↵</span>
+        </div>
+        <div id="quick-add-list" class="quick-add-list"></div>
+      </div>
+
+      <!-- Compact Match / Case Chain Prompt (Press C on a Decision) -->
+      <div id="case-prompt-popup" class="popover case-prompt-popup hidden" role="dialog" aria-label="Match / Case Chain">
+        <div class="popover-header">
+          <span id="case-prompt-title" class="popover-title">Match / Case Chain</span>
+          <span class="mono-meta">1–20 · ↵ · ESC</span>
+        </div>
+        <form id="case-prompt-form" class="case-prompt-body">
+          <label id="case-prompt-label" for="case-count-input" class="case-prompt-label">How many cases?</label>
+          <div class="case-prompt-row">
+            <input
+              id="case-count-input"
+              class="case-count-input"
+              type="number"
+              min="1"
+              max="20"
+              value="3"
+              required
+            />
+            <button id="case-submit-btn" type="submit" class="primary-btn case-submit-btn">Build</button>
+          </div>
+          <div id="case-prompt-hint" class="case-prompt-hint mono-meta">Yes → right · No → next case · End → Default</div>
+        </form>
+      </div>
+
+      <!-- Drag-and-Drop .flow File Overlay -->
+      <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+        <div class="drop-card">
+          <div class="drop-title">Drop <span class="mono-accent">.flow</span> file to open</div>
+          <div class="drop-sub">Loads main chart, subroutines, and orthogonal layout settings</div>
+        </div>
+      </div>
+
+      <!-- Subtle Status Toast -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Minimal Bottom Keyboard Hints Bar -->
+      <footer class="hintbar" aria-label="Keyboard shortcuts">
+        <span class="hint-item"><kbd>Enter</kbd> Add</span>
+        <span class="hint-item"><kbd>C</kbd> Match/Case</span>
+        <span class="hint-item"><kbd>F2</kbd> Edit</span>
+        <span class="hint-item"><kbd>↑↓←→</kbd> Navigate</span>
+        <span class="hint-item"><kbd>Alt+↑↓</kbd> Reorder</span>
+        <span class="hint-item"><kbd>G</kbd> Jump Subroutine</span>
+        <span class="hint-item"><kbd>Del</kbd> Remove</span>
+        <span class="hint-item"><kbd>Ctrl+0</kbd> Fit</span>
+      </footer>
+    </main>
+
+    <!-- Hidden file input fallback for browser/non-Electron mode -->
+    <input id="browser-file-input" type="file" accept=".flow,.json" class="hidden" />
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

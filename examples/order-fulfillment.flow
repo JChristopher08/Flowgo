@@ -1,0 +1,149 @@
+{
+  "format": "flowgo",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Order Fulfillment Pipeline",
+    "createdAt": "2026-12-03T16:00:00.000Z",
+    "updatedAt": "2026-12-03T16:00:00.000Z"
+  },
+  "layout": {
+    "theme": "everblack",
+    "nodeGapY": 52,
+    "branchGapX": 56,
+    "branchStubX": 52,
+    "laneGapX": 148,
+    "corridorGapX": 40,
+    "corridorTrackSpacing": 22,
+    "laneHeaderHeight": 46,
+    "lanePaddingX": 44,
+    "lanePaddingY": 36,
+    "canvasPadding": 72
+  },
+  "main": {
+    "id": "main",
+    "title": "Main Flow",
+    "rootId": "n_start",
+    "nodes": {
+      "n_start": {
+        "id": "n_start",
+        "type": "start",
+        "label": "Start"
+      },
+      "n_recv": {
+        "id": "n_recv",
+        "type": "io",
+        "label": "Receive Order Payload"
+      },
+      "n_sub_pay": {
+        "id": "n_sub_pay",
+        "type": "subroutine",
+        "label": "Authorize Payment",
+        "subroutineId": "sub_auth"
+      },
+      "n_dec_paid": {
+        "id": "n_dec_paid",
+        "type": "decision",
+        "label": "Payment Approved?",
+        "branchOrder": ["yes", "no"]
+      },
+      "n_pack": {
+        "id": "n_pack",
+        "type": "process",
+        "label": "Reserve Inventory & Pack"
+      },
+      "n_ship": {
+        "id": "n_ship",
+        "type": "io",
+        "label": "Emit Tracking Receipt"
+      },
+      "n_end_ok": {
+        "id": "n_end_ok",
+        "type": "end",
+        "label": "End"
+      },
+      "n_retry_dec": {
+        "id": "n_retry_dec",
+        "type": "decision",
+        "label": "Retries Left?",
+        "branchOrder": ["yes", "no"]
+      },
+      "n_backoff": {
+        "id": "n_backoff",
+        "type": "process",
+        "label": "Wait Exponential Backoff"
+      },
+      "n_end_fail": {
+        "id": "n_end_fail",
+        "type": "end",
+        "label": "Cancel Order"
+      }
+    },
+    "edges": [
+      { "id": "e1", "from": "n_start", "to": "n_recv", "port": "out", "kind": "flow" },
+      { "id": "e2", "from": "n_recv", "to": "n_sub_pay", "port": "out", "kind": "flow" },
+      { "id": "e3", "from": "n_sub_pay", "to": "n_dec_paid", "port": "out", "kind": "flow" },
+      { "id": "e4", "from": "n_dec_paid", "to": "n_pack", "port": "yes", "kind": "flow", "label": "Yes" },
+      { "id": "e5", "from": "n_pack", "to": "n_ship", "port": "out", "kind": "flow" },
+      { "id": "e6", "from": "n_ship", "to": "n_end_ok", "port": "out", "kind": "flow" },
+      { "id": "e7", "from": "n_dec_paid", "to": "n_retry_dec", "port": "no", "kind": "flow", "label": "No" },
+      { "id": "e8", "from": "n_retry_dec", "to": "n_backoff", "port": "yes", "kind": "flow", "label": "Yes" },
+      { "id": "e9", "from": "n_backoff", "to": "n_sub_pay", "port": "out", "kind": "loop", "label": "Retry" },
+      { "id": "e10", "from": "n_retry_dec", "to": "n_end_fail", "port": "no", "kind": "flow", "label": "No" }
+    ]
+  },
+  "subroutines": [
+    {
+      "id": "sub_auth",
+      "name": "Authorize Payment",
+      "callerNodeIds": ["n_sub_pay"],
+      "rootId": "sub_auth_start",
+      "nodes": {
+        "sub_auth_start": {
+          "id": "sub_auth_start",
+          "type": "start",
+          "label": "Subroutine Start: Authorize Payment",
+          "isSubroutineStart": true
+        },
+        "sub_auth_fraud": {
+          "id": "sub_auth_fraud",
+          "type": "process",
+          "label": "Run Fraud Risk Check"
+        },
+        "sub_auth_dec": {
+          "id": "sub_auth_dec",
+          "type": "decision",
+          "label": "Low Risk?",
+          "branchOrder": ["yes", "no"]
+        },
+        "sub_auth_charge": {
+          "id": "sub_auth_charge",
+          "type": "io",
+          "label": "Capture Gateway Token"
+        },
+        "sub_auth_ret_ok": {
+          "id": "sub_auth_ret_ok",
+          "type": "end",
+          "label": "Return"
+        },
+        "sub_auth_flag": {
+          "id": "sub_auth_flag",
+          "type": "process",
+          "label": "Flag Manual Review"
+        },
+        "sub_auth_ret_deny": {
+          "id": "sub_auth_ret_deny",
+          "type": "end",
+          "label": "Return"
+        }
+      },
+      "edges": [
+        { "id": "se1", "from": "sub_auth_start", "to": "sub_auth_fraud", "port": "out", "kind": "flow" },
+        { "id": "se2", "from": "sub_auth_fraud", "to": "sub_auth_dec", "port": "out", "kind": "flow" },
+        { "id": "se3", "from": "sub_auth_dec", "to": "sub_auth_charge", "port": "yes", "kind": "flow", "label": "Yes" },
+        { "id": "se4", "from": "sub_auth_charge", "to": "sub_auth_ret_ok", "port": "out", "kind": "flow" },
+        { "id": "se5", "from": "sub_auth_dec", "to": "sub_auth_flag", "port": "no", "kind": "flow", "label": "No" },
+        { "id": "se6", "from": "sub_auth_flag", "to": "sub_auth_ret_deny", "port": "out", "kind": "flow" }
+      ]
+    }
+  ]
+}

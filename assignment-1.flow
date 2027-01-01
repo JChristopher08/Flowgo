@@ -1,0 +1,860 @@
+{
+  "format": "flowgo",
+  "version": "1.0.0",
+  "metadata": {
+    "title": "Assignment 1",
+    "createdAt": "2026-12-04T19:37:28.347Z",
+    "updatedAt": "2026-12-07T00:58:10.328Z"
+  },
+  "layout": {
+    "theme": "everblack",
+    "nodeGapY": 52,
+    "branchGapX": 56,
+    "branchStubX": 52,
+    "laneGapX": 148,
+    "corridorGapX": 40,
+    "corridorTrackSpacing": 22,
+    "laneHeaderHeight": 46,
+    "lanePaddingX": 44,
+    "lanePaddingY": 36,
+    "canvasPadding": 72
+  },
+  "main": {
+    "id": "main",
+    "title": "Main Flow",
+    "rootId": "n_start",
+    "nodes": {
+      "n_start": {
+        "id": "n_start",
+        "type": "start",
+        "label": "Start"
+      },
+      "n_mx9dyr80_1_jtqa": {
+        "id": "n_mx9dyr80_1_jtqa",
+        "type": "io",
+        "label": "Output Main Menu"
+      },
+      "n_mx9dz5k1_3_4t9p": {
+        "id": "n_mx9dz5k1_3_4t9p",
+        "type": "process",
+        "label": "Initialise Data"
+      },
+      "n_mxaangrv_1_9iwk": {
+        "id": "n_mxaangrv_1_9iwk",
+        "type": "io",
+        "label": "Take user input"
+      },
+      "n_mxaanskl_3_j34g": {
+        "id": "n_mxaanskl_3_j34g",
+        "type": "decision",
+        "label": "Does user want to view games?",
+        "branchOrder": [
+          "yes",
+          "no"
+        ],
+        "layoutMode": "case"
+      },
+      "n_mxaap6lv_9_fqfa": {
+        "id": "n_mxaap6lv_9_fqfa",
+        "type": "decision",
+        "label": "Does user want to add a game?",
+        "layoutMode": "case",
+        "branchOrder": [
+          "yes",
+          "no"
+        ]
+      },
+      "n_mxaap6lv_d_dqbo": {
+        "id": "n_mxaap6lv_d_dqbo",
+        "type": "decision",
+        "label": "Does user want to update a game?",
+        "layoutMode": "case",
+        "branchOrder": [
+          "yes",
+          "no"
+        ]
+      },
+      "n_mxaap6lv_h_fbzo": {
+        "id": "n_mxaap6lv_h_fbzo",
+        "type": "decision",
+        "label": "Does user want to delete a game",
+        "layoutMode": "case",
+        "branchOrder": [
+          "yes",
+          "no"
+        ]
+      },
+      "n_mxaap6lv_l_fc4r": {
+        "id": "n_mxaap6lv_l_fc4r",
+        "type": "decision",
+        "label": "Does user want to search for a game?",
+        "layoutMode": "case",
+        "branchOrder": [
+          "yes",
+          "no"
+        ]
+      },
+      "n_mxaap6lv_p_4pw3": {
+        "id": "n_mxaap6lv_p_4pw3",
+        "type": "decision",
+        "label": "Does user want to see playtime?",
+        "layoutMode": "case",
+        "branchOrder": [
+          "yes",
+          "no"
+        ]
+      },
+      "n_mxaap6lv_t_rtb7": {
+        "id": "n_mxaap6lv_t_rtb7",
+        "type": "decision",
+        "label": "Does user want to exit?",
+        "layoutMode": "case",
+        "branchOrder": [
+          "yes",
+          "no"
+        ]
+      },
+      "n_mxaapj5d_y_urwp": {
+        "id": "n_mxaapj5d_y_urwp",
+        "type": "io",
+        "label": "Output \"Invalid Entry\""
+      },
+      "n_mxaar9mo_10_534f": {
+        "id": "n_mxaar9mo_10_534f",
+        "type": "end",
+        "label": "End"
+      },
+      "n_mxaatrzb_13_p6j0": {
+        "id": "n_mxaatrzb_13_p6j0",
+        "type": "subroutine",
+        "label": "View Games",
+        "subroutineId": "sub_mxaatrzc_14_bcac"
+      },
+      "n_mxaaxrfq_1j_e5a5": {
+        "id": "n_mxaaxrfq_1j_e5a5",
+        "type": "subroutine",
+        "label": "Add Game",
+        "subroutineId": "sub_mxaaxrfr_1k_0sa5"
+      },
+      "n_mxcey7wu_1_nary": {
+        "id": "n_mxcey7wu_1_nary",
+        "type": "subroutine",
+        "label": "Update Game",
+        "subroutineId": "sub_mxcey7wv_2_wm3i"
+      },
+      "n_mxcf1d3z_c_31yf": {
+        "id": "n_mxcf1d3z_c_31yf",
+        "type": "subroutine",
+        "label": "Delete Game",
+        "subroutineId": "sub_mxcf1d40_d_nr52"
+      },
+      "n_mxck78o1_f_zo4u": {
+        "id": "n_mxck78o1_f_zo4u",
+        "type": "subroutine",
+        "label": "Search Game",
+        "subroutineId": "sub_mxck78o1_g_lq05"
+      },
+      "n_mxck8nzu_q_704f": {
+        "id": "n_mxck8nzu_q_704f",
+        "type": "subroutine",
+        "label": "Time Leaderboard",
+        "subroutineId": "sub_mxck8nzu_r_86ir"
+      }
+    },
+    "edges": [
+      {
+        "id": "e_mx9dyr80_2_zym1",
+        "from": "n_start",
+        "to": "n_mx9dz5k1_3_4t9p",
+        "port": "out",
+        "kind": "flow"
+      },
+      {
+        "id": "e_mx9dz5k1_4_8uu7",
+        "from": "n_mx9dz5k1_3_4t9p",
+        "to": "n_mx9dyr80_1_jtqa",
+        "port": "out",
+        "kind": "flow"
+      },
+      {
+        "id": "e_mxaangrv_2_sepl",
+        "from": "n_mx9dyr80_1_jtqa",
+        "to": "n_mxaangrv_1_9iwk",
+        "port": "out",
+        "kind": "flow"
+      },
+      {
+        "id": "e_mxaanskl_4_8mgb",
+        "from": "n_mxaangrv_1_9iwk",
+        "to": "n_mxaanskl_3_j34g",
+        "port": "out",
+        "kind": "flow"
+      },
+      {
+        "id": "e_mxaanskl_7_61xk",
+        "from": "n_mxaanskl_3_j34g",
+        "to": "n_mxaatrzb_13_p6j0",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mxaap6lv_b_rs9d",
+        "from": "n_mxaanskl_3_j34g",
+        "to": "n_mxaap6lv_9_fqfa",
+        "port": "no",
+        "kind": "flow",
+        "label": "No"
+      },
+      {
+        "id": "e_mxaap6lv_c_dtaj",
+        "from": "n_mxaap6lv_9_fqfa",
+        "to": "n_mxaaxrfq_1j_e5a5",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mxaap6lv_f_teq8",
+        "from": "n_mxaap6lv_9_fqfa",
+        "to": "n_mxaap6lv_d_dqbo",
+        "port": "no",
+        "kind": "flow",
+        "label": "No"
+      },
+      {
+        "id": "e_mxaap6lv_g_1jfn",
+        "from": "n_mxaap6lv_d_dqbo",
+        "to": "n_mxcey7wu_1_nary",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mxaap6lv_j_4cgu",
+        "from": "n_mxaap6lv_d_dqbo",
+        "to": "n_mxaap6lv_h_fbzo",
+        "port": "no",
+        "kind": "flow",
+        "label": "No"
+      },
+      {
+        "id": "e_mxaap6lv_k_zduu",
+        "from": "n_mxaap6lv_h_fbzo",
+        "to": "n_mxcf1d3z_c_31yf",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mxaap6lv_n_ih9u",
+        "from": "n_mxaap6lv_h_fbzo",
+        "to": "n_mxaap6lv_l_fc4r",
+        "port": "no",
+        "kind": "flow",
+        "label": "No"
+      },
+      {
+        "id": "e_mxaap6lv_o_1k13",
+        "from": "n_mxaap6lv_l_fc4r",
+        "to": "n_mxck78o1_f_zo4u",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mxaap6lv_r_2yst",
+        "from": "n_mxaap6lv_l_fc4r",
+        "to": "n_mxaap6lv_p_4pw3",
+        "port": "no",
+        "kind": "flow",
+        "label": "No"
+      },
+      {
+        "id": "e_mxaap6lv_s_emx0",
+        "from": "n_mxaap6lv_p_4pw3",
+        "to": "n_mxck8nzu_q_704f",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mxaap6lv_v_st4q",
+        "from": "n_mxaap6lv_p_4pw3",
+        "to": "n_mxaap6lv_t_rtb7",
+        "port": "no",
+        "kind": "flow",
+        "label": "No"
+      },
+      {
+        "id": "e_mxaap6lv_w_hnfl",
+        "from": "n_mxaap6lv_t_rtb7",
+        "to": "n_mxaar9mo_10_534f",
+        "port": "yes",
+        "kind": "flow",
+        "label": "Yes"
+      },
+      {
+        "id": "e_mxaap6lv_x_zbwe",
+        "from": "n_mxaap6lv_t_rtb7",
+        "to": "n_mxaapj5d_y_urwp",
+        "port": "no",
+        "kind": "flow",
+        "label": "Default"
+      },
+      {
+        "id": "e_mxaaqfpt_z_aa9s",
+        "from": "n_mxaapj5d_y_urwp",
+        "to": "n_mx9dyr80_1_jtqa",
+        "port": "out",
+        "kind": "loop",
+        "label": "Loop"
+      }
+    ]
+  },
+  "subroutines": [
+    {
+      "id": "sub_mxaatrzc_14_bcac",
+      "name": "View Games",
+      "callerNodeIds": [
+        "n_mxaatrzb_13_p6j0"
+      ],
+      "rootId": "n_mxaatrzc_15_8t1n",
+      "nodes": {
+        "n_mxaatrzc_15_8t1n": {
+          "id": "n_mxaatrzc_15_8t1n",
+          "type": "start",
+          "label": "Subroutine Start: View Games",
+          "isSubroutineStart": true
+        },
+        "n_mxaaucry_16_eotb": {
+          "id": "n_mxaaucry_16_eotb",
+          "type": "io",
+          "label": "Output all current data"
+        },
+        "n_mxaave2j_18_7uwi": {
+          "id": "n_mxaave2j_18_7uwi",
+          "type": "io",
+          "label": "Take user input"
+        },
+        "n_mxaavrvj_1a_hvim": {
+          "id": "n_mxaavrvj_1a_hvim",
+          "type": "decision",
+          "label": "Does User want to go back?",
+          "branchOrder": [
+            "yes",
+            "no"
+          ]
+        },
+        "n_mxaaw5n1_1g_80dr": {
+          "id": "n_mxaaw5n1_1g_80dr",
+          "type": "end",
+          "label": "Return"
+        },
+        "n_mxaawd52_1h_n71c": {
+          "id": "n_mxaawd52_1h_n71c",
+          "type": "io",
+          "label": "Output \"Invalid Entry\""
+        }
+      },
+      "edges": [
+        {
+          "id": "e_mxaaucry_17_1pj1",
+          "from": "n_mxaatrzc_15_8t1n",
+          "to": "n_mxaaucry_16_eotb",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxaave2j_19_ex1t",
+          "from": "n_mxaaucry_16_eotb",
+          "to": "n_mxaave2j_18_7uwi",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxaavrvj_1b_1lpf",
+          "from": "n_mxaave2j_18_7uwi",
+          "to": "n_mxaavrvj_1a_hvim",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxaavrvk_1e_wpod",
+          "from": "n_mxaavrvj_1a_hvim",
+          "to": "n_mxaaw5n1_1g_80dr",
+          "port": "yes",
+          "kind": "flow",
+          "label": "Yes"
+        },
+        {
+          "id": "e_mxaavrvk_1f_sbho",
+          "from": "n_mxaavrvj_1a_hvim",
+          "to": "n_mxaawd52_1h_n71c",
+          "port": "no",
+          "kind": "flow",
+          "label": "No"
+        },
+        {
+          "id": "e_mxaawkvk_1i_u27i",
+          "from": "n_mxaawd52_1h_n71c",
+          "to": "n_mxaave2j_18_7uwi",
+          "port": "out",
+          "kind": "loop",
+          "label": "Loop"
+        }
+      ]
+    },
+    {
+      "id": "sub_mxaaxrfr_1k_0sa5",
+      "name": "Add Game",
+      "callerNodeIds": [
+        "n_mxaaxrfq_1j_e5a5"
+      ],
+      "rootId": "n_mxaaxrfr_1l_lio4",
+      "nodes": {
+        "n_mxaaxrfr_1l_lio4": {
+          "id": "n_mxaaxrfr_1l_lio4",
+          "type": "start",
+          "label": "Subroutine Start: Add Game",
+          "isSubroutineStart": true
+        },
+        "n_mxaayok3_1m_h4no": {
+          "id": "n_mxaayok3_1m_h4no",
+          "type": "io",
+          "label": "Input gameName"
+        },
+        "n_mxaaz5ix_1o_1ar8": {
+          "id": "n_mxaaz5ix_1o_1ar8",
+          "type": "io",
+          "label": "Input gameCategory"
+        },
+        "n_mxab4jfm_1q_90k2": {
+          "id": "n_mxab4jfm_1q_90k2",
+          "type": "io",
+          "label": "Input gameDeveloper"
+        },
+        "n_mxab58bv_1s_muhl": {
+          "id": "n_mxab58bv_1s_muhl",
+          "type": "io",
+          "label": "Input gameStatus"
+        },
+        "n_mxab5wik_1u_gpqj": {
+          "id": "n_mxab5wik_1u_gpqj",
+          "type": "io",
+          "label": "Input playtime"
+        },
+        "n_mxab6gl0_1w_0i4x": {
+          "id": "n_mxab6gl0_1w_0i4x",
+          "type": "io",
+          "label": "Input gameCompletion"
+        },
+        "n_mxab7up3_1y_9jjm": {
+          "id": "n_mxab7up3_1y_9jjm",
+          "type": "process",
+          "label": "Submit all data to current dictionary"
+        },
+        "n_mxab87ba_20_2ein": {
+          "id": "n_mxab87ba_20_2ein",
+          "type": "end",
+          "label": "Return"
+        },
+        "n_mxab8jpg_22_398h": {
+          "id": "n_mxab8jpg_22_398h",
+          "type": "io",
+          "label": "Output all data inputted"
+        },
+        "n_mxab8vp8_24_i2iu": {
+          "id": "n_mxab8vp8_24_i2iu",
+          "type": "io",
+          "label": "Take input"
+        },
+        "n_mxab96xo_26_oozf": {
+          "id": "n_mxab96xo_26_oozf",
+          "type": "decision",
+          "label": "User confirms?",
+          "branchOrder": [
+            "yes",
+            "no"
+          ]
+        }
+      },
+      "edges": [
+        {
+          "id": "e_mxaayok3_1n_0i0d",
+          "from": "n_mxaaxrfr_1l_lio4",
+          "to": "n_mxaayok3_1m_h4no",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxaaz5ix_1p_g3j5",
+          "from": "n_mxaayok3_1m_h4no",
+          "to": "n_mxaaz5ix_1o_1ar8",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab4jfm_1r_2eis",
+          "from": "n_mxaaz5ix_1o_1ar8",
+          "to": "n_mxab4jfm_1q_90k2",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab58bv_1t_o79h",
+          "from": "n_mxab4jfm_1q_90k2",
+          "to": "n_mxab58bv_1s_muhl",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab5wik_1v_na1o",
+          "from": "n_mxab58bv_1s_muhl",
+          "to": "n_mxab5wik_1u_gpqj",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab6gl0_1x_ar2d",
+          "from": "n_mxab5wik_1u_gpqj",
+          "to": "n_mxab6gl0_1w_0i4x",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab7up3_1z_2swg",
+          "from": "n_mxab6gl0_1w_0i4x",
+          "to": "n_mxab8jpg_22_398h",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab87ba_21_ajdj",
+          "from": "n_mxab7up3_1y_9jjm",
+          "to": "n_mxab87ba_20_2ein",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab8jpg_23_kroz",
+          "from": "n_mxab8jpg_22_398h",
+          "to": "n_mxab8vp8_24_i2iu",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab8vp8_25_h4rr",
+          "from": "n_mxab8vp8_24_i2iu",
+          "to": "n_mxab96xo_26_oozf",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxab96xp_28_ua1h",
+          "from": "n_mxab96xo_26_oozf",
+          "to": "n_mxab7up3_1y_9jjm",
+          "port": "yes",
+          "kind": "flow",
+          "label": "Yes"
+        },
+        {
+          "id": "e_mxab96xp_29_jpg5",
+          "from": "n_mxab96xo_26_oozf",
+          "to": "n_mxaayok3_1m_h4no",
+          "port": "no",
+          "kind": "loop",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "sub_mxcey7wv_2_wm3i",
+      "name": "Update Game",
+      "callerNodeIds": [
+        "n_mxcey7wu_1_nary"
+      ],
+      "rootId": "n_mxcey7wv_3_a2vb",
+      "nodes": {
+        "n_mxcey7wv_3_a2vb": {
+          "id": "n_mxcey7wv_3_a2vb",
+          "type": "start",
+          "label": "Subroutine Start: Update Game",
+          "isSubroutineStart": true
+        },
+        "n_mxceyn4q_4_ont4": {
+          "id": "n_mxceyn4q_4_ont4",
+          "type": "io",
+          "label": "Output all current data"
+        },
+        "n_mxcez6ew_6_o7jb": {
+          "id": "n_mxcez6ew_6_o7jb",
+          "type": "io",
+          "label": "Ask user to input new data for each element"
+        },
+        "n_mxcf0aop_8_ble0": {
+          "id": "n_mxcf0aop_8_ble0",
+          "type": "process",
+          "label": "Delete old data and replace with new"
+        },
+        "n_mxcf0iou_a_g2h4": {
+          "id": "n_mxcf0iou_a_g2h4",
+          "type": "end",
+          "label": "Return"
+        },
+        "n_mxcfxje7_1_so9z": {
+          "id": "n_mxcfxje7_1_so9z",
+          "type": "io",
+          "label": "input game ID"
+        }
+      },
+      "edges": [
+        {
+          "id": "e_mxceyn5g_5_6rkx",
+          "from": "n_mxcey7wv_3_a2vb",
+          "to": "n_mxcfxje7_1_so9z",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcez6ew_7_xll6",
+          "from": "n_mxceyn4q_4_ont4",
+          "to": "n_mxcez6ew_6_o7jb",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcf0aop_9_mws2",
+          "from": "n_mxcez6ew_6_o7jb",
+          "to": "n_mxcf0aop_8_ble0",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcf0iou_b_3oyn",
+          "from": "n_mxcf0aop_8_ble0",
+          "to": "n_mxcf0iou_a_g2h4",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcfxje7_2_uewa",
+          "from": "n_mxcfxje7_1_so9z",
+          "to": "n_mxceyn4q_4_ont4",
+          "port": "out",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "sub_mxcf1d40_d_nr52",
+      "name": "Delete Game",
+      "callerNodeIds": [
+        "n_mxcf1d3z_c_31yf"
+      ],
+      "rootId": "n_mxcf1d40_e_6qea",
+      "nodes": {
+        "n_mxcf1d40_e_6qea": {
+          "id": "n_mxcf1d40_e_6qea",
+          "type": "start",
+          "label": "Subroutine Start: Delete Game",
+          "isSubroutineStart": true
+        },
+        "n_mxcfxs7q_3_yze3": {
+          "id": "n_mxcfxs7q_3_yze3",
+          "type": "io",
+          "label": "Input game ID"
+        },
+        "n_mxcfxyap_5_gucz": {
+          "id": "n_mxcfxyap_5_gucz",
+          "type": "io",
+          "label": "Output all current data"
+        },
+        "n_mxcfy4jh_7_2e0j": {
+          "id": "n_mxcfy4jh_7_2e0j",
+          "type": "io",
+          "label": "Input whether use wants to delete"
+        },
+        "n_mxcfydga_9_iktr": {
+          "id": "n_mxcfydga_9_iktr",
+          "type": "io",
+          "label": "Confirm whether user wants to delete"
+        },
+        "n_mxcfync3_b_qfxc": {
+          "id": "n_mxcfync3_b_qfxc",
+          "type": "process",
+          "label": "Delete data"
+        },
+        "n_mxcfz34c_d_un6r": {
+          "id": "n_mxcfz34c_d_un6r",
+          "type": "end",
+          "label": "Return"
+        }
+      },
+      "edges": [
+        {
+          "id": "e_mxcfxs7q_4_alh0",
+          "from": "n_mxcf1d40_e_6qea",
+          "to": "n_mxcfxs7q_3_yze3",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcfxyap_6_86nu",
+          "from": "n_mxcfxs7q_3_yze3",
+          "to": "n_mxcfxyap_5_gucz",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcfy4jh_8_vd78",
+          "from": "n_mxcfxyap_5_gucz",
+          "to": "n_mxcfy4jh_7_2e0j",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcfydga_a_xc78",
+          "from": "n_mxcfy4jh_7_2e0j",
+          "to": "n_mxcfydga_9_iktr",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcfync3_c_0kpk",
+          "from": "n_mxcfydga_9_iktr",
+          "to": "n_mxcfync3_b_qfxc",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcfz34c_e_m7k1",
+          "from": "n_mxcfync3_b_qfxc",
+          "to": "n_mxcfz34c_d_un6r",
+          "port": "out",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "sub_mxck78o1_g_lq05",
+      "name": "Search Game",
+      "callerNodeIds": [
+        "n_mxck78o1_f_zo4u"
+      ],
+      "rootId": "n_mxck78o1_h_pkhe",
+      "nodes": {
+        "n_mxck78o1_h_pkhe": {
+          "id": "n_mxck78o1_h_pkhe",
+          "type": "start",
+          "label": "Subroutine Start: Search Game",
+          "isSubroutineStart": true
+        },
+        "n_mxck7l5h_i_2hxo": {
+          "id": "n_mxck7l5h_i_2hxo",
+          "type": "io",
+          "label": "Input Search Term"
+        },
+        "n_mxck7r1n_k_o3qb": {
+          "id": "n_mxck7r1n_k_o3qb",
+          "type": "process",
+          "label": "Try find game based on search term"
+        },
+        "n_mxck86lk_m_9b72": {
+          "id": "n_mxck86lk_m_9b72",
+          "type": "io",
+          "label": "Output closest matches"
+        },
+        "n_mxck8emr_o_5y5s": {
+          "id": "n_mxck8emr_o_5y5s",
+          "type": "end",
+          "label": "Return"
+        }
+      },
+      "edges": [
+        {
+          "id": "e_mxck7l5h_j_ub6n",
+          "from": "n_mxck78o1_h_pkhe",
+          "to": "n_mxck7l5h_i_2hxo",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxck7r1n_l_hq1j",
+          "from": "n_mxck7l5h_i_2hxo",
+          "to": "n_mxck7r1n_k_o3qb",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxck86lk_n_ce81",
+          "from": "n_mxck7r1n_k_o3qb",
+          "to": "n_mxck86lk_m_9b72",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxck8emr_p_c7ey",
+          "from": "n_mxck86lk_m_9b72",
+          "to": "n_mxck8emr_o_5y5s",
+          "port": "out",
+          "kind": "flow"
+        }
+      ]
+    },
+    {
+      "id": "sub_mxck8nzu_r_86ir",
+      "name": "Time Leaderboard",
+      "callerNodeIds": [
+        "n_mxck8nzu_q_704f"
+      ],
+      "rootId": "n_mxck8nzu_s_9xn9",
+      "nodes": {
+        "n_mxck8nzu_s_9xn9": {
+          "id": "n_mxck8nzu_s_9xn9",
+          "type": "start",
+          "label": "Subroutine Start: Time Leaderboard",
+          "isSubroutineStart": true
+        },
+        "n_mxck9jlf_t_tfdv": {
+          "id": "n_mxck9jlf_t_tfdv",
+          "type": "io",
+          "label": "Output top 3 games based on playtime"
+        },
+        "n_mxck9v3r_v_uuue": {
+          "id": "n_mxck9v3r_v_uuue",
+          "type": "io",
+          "label": "Output other engaging information"
+        },
+        "n_mxcka7tk_x_u5at": {
+          "id": "n_mxcka7tk_x_u5at",
+          "type": "end",
+          "label": "Return"
+        }
+      },
+      "edges": [
+        {
+          "id": "e_mxck9jlf_u_95ah",
+          "from": "n_mxck8nzu_s_9xn9",
+          "to": "n_mxck9jlf_t_tfdv",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxck9v3r_w_l5qt",
+          "from": "n_mxck9jlf_t_tfdv",
+          "to": "n_mxck9v3r_v_uuue",
+          "port": "out",
+          "kind": "flow"
+        },
+        {
+          "id": "e_mxcka7tk_y_931k",
+          "from": "n_mxck9v3r_v_uuue",
+          "to": "n_mxcka7tk_x_u5at",
+          "port": "out",
+          "kind": "flow"
+        }
+      ]
+    }
+  ]
+}
